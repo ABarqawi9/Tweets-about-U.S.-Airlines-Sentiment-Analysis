@@ -36,12 +36,21 @@ Python, NLTK (VADER), pandas, Matplotlib and seaborn
 ```bash
 git clone https://github.com/ABarqawi9/Tweets-about-U.S.-Airlines-Sentiment-Analysis.git
 cd Tweets-about-U.S.-Airlines-Sentiment-Analysis
+python3 -m venv .venv
+source .venv/bin/activate
 pip install pandas nltk matplotlib seaborn
 cp "Tweets dataset.csv" Tweets.csv
 python nlp.py
 ```
 
-The copy step is needed because the script loads the data from a file named `Tweets.csv`.
+The copy step is needed because the script loads the data from a file named `Tweets.csv`. On Windows, use `python` instead of `python3` and activate the environment with `.venv\Scripts\activate`.
+
+The first run downloads the VADER word list, so you'll need an internet connection. If that download fails with a certificate error on macOS, run these commands and try again:
+
+```bash
+pip install certifi
+export SSL_CERT_FILE=$(python -m certifi)
+```
 
 ## Repository contents
 
